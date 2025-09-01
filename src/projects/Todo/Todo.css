@@ -1,0 +1,446 @@
+/* Advanced CSS Custom Properties */
+:root {
+  --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --dark-gradient: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --shadow-light: 0 8px 32px rgba(31, 38, 135, 0.37);
+  --shadow-heavy: 0 15px 35px rgba(0, 0, 0, 0.3);
+  --text-primary: #ffffff;
+  --text-secondary: #b0b3b8;
+  --accent-color: #00d4ff;
+  --success-color: #00ff88;
+  --danger-color: #ff4757;
+  --warning-color: #ffa502;
+}
+
+/* Advanced Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(0, 212, 255, 0.8);
+  }
+}
+
+@keyframes floatAnimation {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Enhanced Container with Glassmorphism */
+.todo-container {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 2rem;
+  background: var(--dark-gradient);
+  color: var(--text-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated Background Elements */
+.todo-container::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+  animation: floatAnimation 6s ease-in-out infinite;
+  z-index: -1;
+}
+
+.todo-container::after {
+  content: '';
+  position: absolute;
+  top: 20%;
+  right: -20%;
+  width: 40%;
+  height: 40%;
+  background: radial-gradient(circle, rgba(255, 71, 87, 0.1) 0%, transparent 70%);
+  animation: floatAnimation 8s ease-in-out infinite reverse;
+  z-index: -1;
+}
+
+/* Enhanced Header with Glassmorphism */
+.header {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 25px;
+  padding: 3rem 2rem;
+  margin: 2rem;
+  width: 90%;
+  max-width: 800px;
+  text-align: center;
+  box-shadow: var(--shadow-light);
+  animation: fadeInUp 0.8s ease-out;
+  position: relative;
+  overflow: hidden;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.5s;
+}
+
+.header:hover::before {
+  left: 100%;
+}
+
+.header h1 {
+  background: linear-gradient(135deg, var(--accent-color), var(--success-color));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: clamp(2.5rem, 5vw, 4.8rem);
+  font-weight: 700;
+  margin: 0;
+  text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+.date-time {
+  font-size: clamp(1.2rem, 3vw, 2.4rem);
+  margin-top: 1rem;
+  color: var(--text-secondary);
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+/* Advanced Form Styling */
+form {
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0;
+  width: 90%;
+  max-width: 600px;
+  position: relative;
+  animation: slideInFromLeft 0.8s ease-out 0.2s both;
+}
+
+form input {
+  flex: 1;
+  padding: 1.5rem 2rem;
+  font-size: 1.6rem;
+  border: none;
+  outline: none;
+  border-radius: 25px 0 0 25px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(15px);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  letter-spacing: 0.5px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+form input:focus {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 10px 25px rgba(0, 212, 255, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border-color: var(--accent-color);
+}
+
+form input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.8;
+}
+
+/* Enhanced Button with Ripple Effect */
+form button {
+  padding: 1.5rem 2.5rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+  border: none;
+  outline: none;
+  border-radius: 0 25px 25px 0;
+  background: var(--primary-gradient);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+form button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transition: width 0.6s, height 0.6s;
+  transform: translate(-50%, -50%);
+}
+
+form button:active::before {
+  width: 300px;
+  height: 300px;
+}
+
+form button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+}
+
+/* Advanced Todo List Container */
+.myUnOrdList {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 1000px;
+  margin: 2rem 0;
+}
+
+.todo-list {
+  width: 100%;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Enhanced Todo Items with 3D Effects */
+.todo-item {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  margin: 1.5rem 0;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 1.5rem;
+  align-items: center;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  animation: slideInFromLeft 0.6s ease-out;
+  transform-style: preserve-3d;
+}
+
+.todo-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.todo-item:hover {
+  transform: translateY(-8px) rotateX(5deg);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.3),
+    0 0 30px rgba(0, 212, 255, 0.2);
+}
+
+.todo-item:hover::before {
+  opacity: 1;
+}
+
+.todo-item span {
+  color: var(--text-primary);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.6;
+  word-wrap: break-word;
+  transition: all 0.3s ease;
+}
+
+/* Enhanced Action Buttons */
+.check-btn, .delete-btn {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.check-btn {
+  background: linear-gradient(135deg, var(--success-color), #00b894);
+  color: white;
+  box-shadow: 0 8px 25px rgba(0, 255, 136, 0.3);
+}
+
+.check-btn:hover {
+  transform: scale(1.1) rotate(360deg);
+  box-shadow: 0 12px 35px rgba(0, 255, 136, 0.5);
+}
+
+.delete-btn {
+  background: linear-gradient(135deg, var(--danger-color), #e17055);
+  color: white;
+  box-shadow: 0 8px 25px rgba(255, 71, 87, 0.3);
+}
+
+.delete-btn:hover {
+  transform: scale(1.1) rotate(-360deg);
+  box-shadow: 0 12px 35px rgba(255, 71, 87, 0.5);
+}
+
+/* Enhanced States */
+.checkList {
+  text-decoration: line-through;
+  opacity: 0.6;
+  color: var(--text-secondary) !important;
+  transform: scale(0.95);
+}
+
+.notCheckList {
+  text-decoration: none;
+}
+
+/* Advanced Clear Button */
+.clear-btn {
+  background: var(--secondary-gradient);
+  font-size: 1.6rem;
+  font-weight: 600;
+  padding: 1.5rem 3rem;
+  border: none;
+  border-radius: 15px;
+  color: white;
+  cursor: pointer;
+  margin: 2rem 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(255, 71, 87, 0.3);
+}
+
+.clear-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.clear-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(255, 71, 87, 0.4);
+}
+
+.clear-btn:hover::before {
+  left: 100%;
+}
+
+/* Responsive Design Enhancements */
+@media (max-width: 768px) {
+  .todo-container {
+    padding: 1rem;
+  }
+  
+  .header {
+    margin: 1rem;
+    padding: 2rem 1rem;
+  }
+  
+  .todo-item {
+    padding: 1.5rem;
+    grid-template-columns: 1fr auto auto;
+    gap: 1rem;
+  }
+  
+  .check-btn, .delete-btn {
+    width: 3.5rem;
+    height: 3.5rem;
+    font-size: 1.6rem;
+  }
+}
+
+/* Dark Mode Toggle Enhancement */
+@media (prefers-color-scheme: light) {
+  :root {
+    --dark-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    --text-primary: #2c3e50;
+    --text-secondary: #7f8c8d;
+  }
+}
+
+/* Advanced Scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-gradient);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary-gradient);
+}
